@@ -21,6 +21,8 @@
         --neu: #8a7a3d;
         --neg: #c23b4e;
         --accent: #2f3fd0;
+        --bhs-en: #2f3fd0;
+        --bhs-id: #b8590c;
         --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
       }
       @media (prefers-color-scheme: dark) {
@@ -34,6 +36,8 @@
           --neu: #d3c06a;
           --neg: #ff7d8f;
           --accent: #8c98ff;
+          --bhs-en: #8c98ff;
+          --bhs-id: #f0a35a;
         }
       }
       * {
@@ -236,6 +240,73 @@
         padding: 2px 8px;
         margin-right: 4px;
       }
+      .bahasa {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      .bahasa h2 {
+        font-size: 0.95rem;
+        margin: 0 0 4px;
+      }
+      .bahasa .jenis {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0 0 10px;
+      }
+      .trek-bhs {
+        display: flex;
+        height: 12px;
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .trek-bhs div {
+        height: 100%;
+      }
+      .seg-en {
+        background: var(--bhs-en);
+      }
+      .seg-id {
+        background: var(--bhs-id);
+      }
+      .legenda {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        margin: 8px 0 12px;
+        color: var(--muted);
+      }
+      .legenda i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 5px;
+      }
+      .tok {
+        display: inline-block;
+        font-size: 0.88rem;
+        padding: 1px 7px;
+        margin: 0 4px 6px 0;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+      }
+      .tok.en {
+        border-color: var(--bhs-en);
+        color: var(--bhs-en);
+      }
+      .tok.id {
+        border-color: var(--bhs-id);
+        color: var(--bhs-id);
+      }
+      .catatan {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
       .galat {
         color: var(--neg);
         font-weight: 600;
@@ -256,9 +327,10 @@
     <main>
       <h1>Timbang Rasa</h1>
       <p class="lead">
-        Tempel ulasan produk atau komentar media sosial berbahasa Indonesia.
-        Sistem menentukan apakah nadanya positif, negatif, atau netral, lengkap
-        dengan tingkat keyakinannya.
+        Tempel ulasan atau komentar berbahasa Indonesia, Inggris, atau campuran
+        keduanya. Sistem mendeteksi bahasa yang dipakai, lalu menentukan apakah
+        nadanya positif, negatif, atau netral, lengkap dengan tingkat
+        keyakinannya.
       </p>
 
       <div class="grid">
@@ -296,6 +368,18 @@
             >
               Berita biasa
             </button>
+            <button
+              type="button"
+              data-t="The delivery was late and the box was damaged. Really disappointed with this seller."
+            >
+              English review
+            </button>
+            <button
+              type="button"
+              data-t="what the hell is this?. lu goblok atau gimana"
+            >
+              Campuran ID-EN
+            </button>
           </div>
         </section>
 
@@ -309,8 +393,9 @@
       </div>
 
       <footer>
-        Model: TF-IDF + Multinomial Naive Bayes, dilatih dari dataset SmSA
-        (IndoNLU). Hasil bersifat perkiraan, bukan kepastian.
+        Model: dua TF-IDF + Multinomial Naive Bayes (Indonesia dan Inggris),
+        digabung menurut porsi bahasa tiap kata. Hasil bersifat perkiraan,
+        bukan kepastian; teks campuran bahasa adalah yang paling sulit.
       </footer>
     </main>
 
@@ -353,9 +438,23 @@
             <span>${d.skor[n].toFixed(1)}%</span></div>`).join("");
         const kata = d.kata.length
           ? `<div class="kata">Kata yang paling memengaruhi: ${d.kata.map(k=>`<b>${esc(k)}</b>`).join("")}</div>` : "";
+        const b = d.bahasa, pEn = b.persen.Inggris, pId = b.persen.Indonesia;
+        const judulJenis = {Indonesia:"Bahasa Indonesia", Inggris:"Bahasa Inggris", campuran:"Campuran Indonesia–Inggris", "tidak diketahui":"Bahasa tidak dapat ditentukan"}[b.jenis] || b.jenis;
+        const tok = b.kata.map(w => `<span class="tok ${w.t === "en" || w.t === "id" ? w.t : ""}">${esc(w.k)}</span>`).join("");
+        const blokBahasa = `
+          <div class="bahasa">
+            <h2>Bahasa terdeteksi</h2>
+            <p class="jenis">${judulJenis}</p>
+            <div class="trek-bhs" role="img" aria-label="Inggris ${pEn}%, Indonesia ${pId}%">
+              <div class="seg-id" style="width:${pId}%"></div><div class="seg-en" style="width:${pEn}%"></div></div>
+            <div class="legenda"><span><i class="seg-id"></i>Indonesia ${pId.toFixed(1)}%</span><span><i class="seg-en"></i>Inggris ${pEn.toFixed(1)}%</span></div>
+            <p class="catatan">Suara model dalam keputusan: Indonesia ${d.bobot_model.Indonesia.toFixed(1)}% · Inggris ${d.bobot_model.Inggris.toFixed(1)}% (dihitung dari kata isi, tanpa kata sambung Inggris).</p>
+            <div style="margin-top:10px">${tok}</div>
+            <p class="catatan">Kata tanpa warna: tidak dikenali atau mirip di kedua bahasa, sehingga tidak dihitung.</p>
+          </div>`;
         hasil.innerHTML = `
           <p class="vonis ${d.nama}">${d.nama}<small>Keyakinan model ${d.keyakinan.toFixed(1)}%</small></p>
-          <div class="skor">${baris}</div>${kata}`;
+          <div class="skor">${baris}</div>${kata}${blokBahasa}`;
         requestAnimationFrame(() => document.querySelectorAll(".isi").forEach(e => e.style.width = e.dataset.w + "%"));
       }
     </script>

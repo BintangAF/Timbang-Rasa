@@ -1,0 +1,27 @@
+## Deploy ke web (gratis) lewat Render
+
+1. Jalankan `python train.py` di komputer sampai model_id.pkl dan model_en.pkl terbentuk
+   (total ±20 MB, masih di bawah batas 100 MB per file di GitHub).
+2. Upload folder ini ke repositori GitHub, TERMASUK model_id.pkl dan model_en.pkl.
+   Folder data/ tidak diperlukan di server (hanya untuk melatih); boleh dikecualikan lewat .gitignore.
+3. Di render.com: New > Web Service > pilih repositori tersebut.
+4. Build Command: `pip install -r requirements.txt`
+5. Start Command: `gunicorn app:app`
+6. Setelah selesai, Render memberi link publik untuk demo.
+   (Paket gratis akan "tidur" bila lama tidak diakses; buka dulu sebelum presentasi.)
+
+Kebutuhan memori aplikasi sekitar 250 MB saat berjalan.
+
+Alternatif: PythonAnywhere atau Hugging Face Spaces.
+
+## API
+
+POST /api/analisis   body: {"teks": "..."}
+Respons:
+{
+  "label", "nama", "keyakinan", "skor": {"Positif","Netral","Negatif"},
+  "kata": [...],                                  kata yang paling memengaruhi
+  "bobot_model": {"Indonesia", "Inggris"},        suara tiap model (%)
+  "bahasa": {"jenis", "persen": {...}, "kata": [{"k","t"}, ...]}
+}
+Galat (HTTP 400): {"error": "..."}  untuk teks kosong, terlalu panjang, tanpa huruf, atau kata tidak dikenali.
