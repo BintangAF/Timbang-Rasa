@@ -2,7 +2,10 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>Timbang Rasa: analisis sentimen ulasan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,19 +13,27 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/hasil.css') }}" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/tema.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/layout.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/hasil.css') }}"
+    />
   </head>
   <body data-maks="{{ maks }}">
     <main>
       <header>
         <h1>Timbang Rasa</h1>
         <p class="lead">
-          Tempel ulasan atau komentar berbahasa Indonesia, Inggris, atau campuran
-          keduanya. Sistem mendeteksi bahasa yang dipakai, lalu menentukan apakah
-          nadanya positif, negatif, atau netral, lengkap dengan tingkat
-          keyakinannya.
+          Tempel ulasan atau komentar berbahasa Indonesia, Inggris, atau
+          campuran keduanya. Sistem mendeteksi bahasa yang dipakai dan
+          menentukan apakah nadanya positif, negatif, atau netral
         </p>
       </header>
       <div class="beam" aria-hidden="true"></div>
@@ -46,41 +57,45 @@
           <div class="contoh">
             <p>Atau coba contoh ini:</p>
             <div class="daftar">
-            <button
-              type="button"
-              data-t="Makanannya enak banget, tempatnya nyaman dan pelayanannya ramah. Pasti balik lagi!"
-            >
-              Ulasan restoran
-            </button>
-            <button
-              type="button"
-              data-t="Barang rusak waktu sampai, penjual tidak mau tanggung jawab. Kecewa berat, jangan beli di sini."
-            >
-              Ulasan produk
-            </button>
-            <button
-              type="button"
-              data-t="Pemerintah akan mengumumkan jadwal pemilihan kepala daerah pada bulan depan."
-            >
-              Berita biasa
-            </button>
-            <button
-              type="button"
-              data-t="The delivery was late and the box was damaged. Really disappointed with this seller."
-            >
-              English review
-            </button>
-            <button
-              type="button"
-              data-t="what the hell is this?. lu goblok atau gimana"
-            >
-              Campuran ID-EN
-            </button>
+              <button
+                type="button"
+                data-t="Makanannya enak banget, tempatnya nyaman dan pelayanannya ramah. Pasti balik lagi!"
+              >
+                Ulasan restoran
+              </button>
+              <button
+                type="button"
+                data-t="Barang rusak waktu sampai, penjual tidak mau tanggung jawab. Kecewa berat, jangan beli di sini."
+              >
+                Ulasan produk
+              </button>
+              <button
+                type="button"
+                data-t="Pemerintah akan mengumumkan jadwal pemilihan kepala daerah pada bulan depan."
+              >
+                Berita biasa
+              </button>
+              <button
+                type="button"
+                data-t="The delivery was late and the box was damaged. Really disappointed with this seller."
+              >
+                English review
+              </button>
+              <button
+                type="button"
+                data-t="what the hell is this?. lu goblok atau gimana"
+              >
+                Campuran ID-EN
+              </button>
             </div>
           </div>
         </section>
 
-        <section class="panel fokus" aria-live="polite" aria-label="Hasil analisis">
+        <section
+          class="panel fokus"
+          aria-live="polite"
+          aria-label="Hasil analisis"
+        >
           <div id="hasil">
             <p class="kosong">
               Hasil analisis akan muncul di sini setelah teks dikirim.
@@ -91,8 +106,8 @@
 
       <footer>
         Model: dua TF-IDF + Multinomial Naive Bayes (Indonesia dan Inggris),
-        digabung menurut porsi bahasa tiap kata. Hasil bersifat perkiraan,
-        bukan kepastian; teks campuran bahasa adalah yang paling sulit.
+        digabung menurut porsi bahasa tiap kata. Hasil bersifat perkiraan, bukan
+        kepastian.
       </footer>
     </main>
 
