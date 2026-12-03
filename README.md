@@ -27,6 +27,7 @@ bahasa.py        deteksi bahasa per kata
 multibahasa.py   penggabungan dua model + kata berpengaruh
 train.py         melatih model_id.pkl dan model_en.pkl, menulis evaluasi.txt
 app.py           backend Flask + API /api/analisis
+static/          style css dan javasript untuk tampilan
 templates/       tampilan web
 ```
 
@@ -45,13 +46,14 @@ supaya versi scikit-learn saat melatih dan saat menjalankan aplikasi sama.
 
 ## Hasil evaluasi (ringkas; angka lengkap ada di evaluasi.txt)
 
-| Kelompok teks | Model ID saja | Model EN saja | Gabungan |
-|---|---|---|---|
-| Indonesia (SmSA, validasi) | ±0,87 | ±0,11 | ±0,87 |
-| Campuran ID-EN (test) | ±0,60 | ±0,28 | ±0,58 |
-| Inggris (test, sampel 3.000) | ±0,36 | ±0,64 | ±0,64 |
+| Kelompok teks                | Model ID saja | Model EN saja | Gabungan |
+| ---------------------------- | ------------- | ------------- | -------- |
+| Indonesia (SmSA, validasi)   | ±0,87         | ±0,11         | ±0,87    |
+| Campuran ID-EN (test)        | ±0,60         | ±0,28         | ±0,58    |
+| Inggris (test, sampel 3.000) | ±0,36         | ±0,64         | ±0,64    |
 
 Catatan penting:
+
 - Penggabungan unggul bila dilihat di **semua** kelompok sekaligus; model tunggal hanya baik di satu bahasa.
 - Pada data campuran, model Indonesia saja sedikit lebih tinggi daripada gabungan (selisih kecil).
 - Data campuran paling sulit (±58%); label dataset ini juga relatif berisik.
