@@ -4,7 +4,7 @@ Website yang menerima teks ulasan/komentar berbahasa Indonesia, Inggris, atau ca
 keduanya (code-mixing), lalu menampilkan sentimen (Positif / Netral / Negatif), tingkat
 keyakinannya, dan bahasa yang terdeteksi (persentase per bahasa + label tiap kata).
 
-## Cara kerja (Opsi B: dua model + penggabungan menurut bahasa)
+## Cara kerja 
 
 1. `bahasa.py` memberi label bahasa **per kata** (Indonesia / Inggris / ambigu / tidak dikenal)
    dari frekuensi kata di pustaka `wordfreq`.
@@ -44,7 +44,7 @@ python app.py                      # buka http://127.0.0.1:5000
 `train.py` perlu beberapa puluh detik. Latih ulang setelah `pip install -r requirements.txt`,
 supaya versi scikit-learn saat melatih dan saat menjalankan aplikasi sama.
 
-## Hasil evaluasi (ringkas; angka lengkap ada di evaluasi.txt)
+## Hasil evaluasi 
 
 | Kelompok teks                | Model ID saja | Model EN saja | Gabungan |
 | ---------------------------- | ------------- | ------------- | -------- |
@@ -55,8 +55,7 @@ supaya versi scikit-learn saat melatih dan saat menjalankan aplikasi sama.
 Catatan penting:
 
 - Penggabungan unggul bila dilihat di **semua** kelompok sekaligus; model tunggal hanya baik di satu bahasa.
-- Pada data campuran, model Indonesia saja sedikit lebih tinggi daripada gabungan (selisih kecil).
-- Data campuran paling sulit (±58%); label dataset ini juga relatif berisik.
+- Pada data campuran, model Indonesia saja yang sedikit lebih tinggi daripada yang gabungan (selisih kecil).
 - Dataset Inggris yang dipakai sudah dibuang kata sambungnya dan banyak berisi tweet/komentar politik,
-  jadi model Inggris lebih lemah untuk ulasan produk. Datanya perlu diganti dengan ulasan produk bila ingin lebih akurat.
+  jadi model Inggris lebih lemah untuk ulasan produk. Datanya perlu diganti dengan ulasan tentang produk bila ingin lebih akurat.
 - Naive Bayes cenderung terlalu percaya diri: persentase keyakinan bukan peluang yang terkalibrasi.
