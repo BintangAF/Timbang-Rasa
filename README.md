@@ -4,6 +4,9 @@ Website yang menerima teks ulasan/komentar berbahasa Indonesia, Inggris, atau ca
 keduanya (code-mixing), lalu menampilkan sentimen (Positif / Netral / Negatif), tingkat
 keyakinannya, dan bahasa yang terdeteksi (persentase per bahasa + label tiap kata).
 
+## Tampilan
+<img width="1366" height="1190" alt="Timbang Rasa" src="https://github.com/user-attachments/assets/6af400b5-8765-47a5-bee2-23e30a6015a7" />
+
 ## Cara kerja 
 
 1. `bahasa.py` memberi label bahasa **per kata** (Indonesia / Inggris / ambigu / tidak dikenal)
@@ -59,3 +62,8 @@ Catatan penting:
 - Dataset Inggris yang dipakai sudah dibuang kata sambungnya dan banyak berisi tweet/komentar politik,
   jadi model Inggris lebih lemah untuk ulasan produk. Datanya perlu diganti dengan ulasan tentang produk bila ingin lebih akurat.
 - Naive Bayes cenderung terlalu percaya diri: persentase keyakinan bukan peluang yang terkalibrasi.
+
+## Sumber Data
+1. [Indonesia](https://www.kaggle.com/datasets/alvinhanafie/dataset-for-indonesian-sentiment-analysis/data)
+2. [Inggris](https://www.kaggle.com/datasets/abdelmalekeladjelet/sentiment-analysis-dataset)
+3. [Campuran Indonesia & Inggris](https://github.com/laksmitawidya/indonglish-dataset)
